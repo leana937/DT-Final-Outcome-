@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width-device-width, initial scale=1"> <title>EcoGuide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+</head>
+<style type="text/css">
+*{
+text-decoration: none;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+    background-color: #f0f8ff; 
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.navbar{
+background: rgb(85, 185, 247); font-family: Arial; padding-right: 15px;padding-left: 15px;
+} 
+.navdiv{
+display: flex; align-items: center; justify-content: space-between;
+}
+.logo a{
+font-size: 35px; font-weight: 600; color: black;
+}
+li{
+list-style: none; display: inline-block;
+} 
+li a{
+color: black; font-size: 18px; font-weight: bold; margin-right: 25px; 
+}
+button{
+background-color: #1e90ff; margin-left: 19px; border-radius: 20px; padding: 10px 20px; width: auto;
+border: none;
+cursor: pointer;
+transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+}
+button a{
+color: white; 
+font-weight: bold;
+text-decoration: none; font-size: 15px;
+display: block; 
+}
+
+.page{
+    padding: 50px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ccc;
+}
+.header-banner img {
+    width: 100%;
+    height: 320px; 
+    object-fit: cover;
+    display: block;
+}
+.header-banner {
+    position: relative;
+}
+
+.banner-text {
+    position: absolute; 
+    top: 50%;       
+    left: 50%;     
+    transform: translate(-50%,50%);
+    color: white; 
+    text-align: center;
+
+    background-color: rgba(0,0,0,0.3); 
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.banner-text h1
+.banner-text p { 
+    margin: 5px 0;
+    text-shadow: 2px 2px 5px black; 
+    font-weight: normal;
+}
+
+.icon-section {
+    width: 100%;
+    display: flex;
+    justify-content: center; 
+    margin: 50px 0 20px 0; 
+}
+
+.icon-container { 
+    display: flex;
+    gap: 80px; 
+}
+
+.icon-box {
+    display:flex;
+    flex-direction: column; 
+    align-items: center;
+    text-align: center;
+}
+
+.circle { 
+    width: 80px;
+    height: 80px;
+    background-color: #3f9bf8; 
+    border-radius: 50%; 
+}
+
+
+.icon-box p {
+    font-weight: bold; 
+    color: #333; 
+    margin: 0;
+}
+
+/* Advice layout*/ 
+.advice-container { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Boxes */
+.advice-box { 
+   background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 45, 91, 0.1); 
+    padding: 0; 
+    overflow: hidden;
+}
+
+.advice-box h2 {
+   padding: 15px;
+    color: #1e90ff;
+    font-size: 1.3rem;
+}
+
+.advice-box p {
+    padding: 0 15px 15px 15px;
+    font-size: 0.9rem;
+}
+
+/* IMAGES */ 
+.advice-img { 
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* List */
+.advice-box ul { 
+    padding-left: 20px; 
+    font-size: 14px; 
+}
+
+/* GRAPH SECTION */ 
+.graph-section { 
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    margin: 40px auto;
+    max-width: 800px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+}
+
+/* Each bar */ 
+.bar {
+    width: 60%;
+    margin: 15px auto;
+    text-align: left;
+}
+
+/* Label */
+.bar span { 
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* Background bar */
+.bar-bg {
+    
+    background-color: #f0f0f0; 
+    height: 25px;
+    border-radius: 15px;
+}
+
+/* Fill (actual data) */
+.fill {
+   transition: width 2s ease-in-out;
+}
+
+/* Specific values */
+.reuse { 
+    width: 70%;
+    background-color: #4da6ff;
+}
+
+.recycle { 
+    width: 85%; 
+    background-color: #1e90ff;
+}
+
+.challenge-box {
+    background-color: #e0f0ff;
+    border: 2px solid #1e90ff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.challenge-box button {
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #4da6ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.challenge-box button:hover {
+    background-color: #1e90ff;
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+.tracker-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap; 
+    margin-top: 30px;
+}
+
+.form-box {
+    background-color: #e0f0ff;
+    border: 2px solid #1e90ff;
+    border-radius: 12px;
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+.form-box h2 {
+    margin-bottom: 10px;
+}
+
+.form-box p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Button hover glow */
+.form-box button {
+    background-color: #1e90ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.form-box button:hover {
+    background-color: #0d6efd;
+}
+
+.about-text-centered {
+    max-width: 600px;
+    margin: 30px auto;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Mission box */
+.mission-box {
+    background-color: #e0f0ff;
+    border-left: 5px solid #1e90ff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+/* Bible verse */
+.bible-verse {
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 16px;
+    color: #1e90ff;
+}
+
+/* POPUP BACKGROUND */
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* POPUP BOX */
+.popup-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    width: 300px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* CLOSE BUTTON */
+.close {
+    float: right;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.advice-box:hover,
+.form-box:hover,
+.circle:hover,
+.challenge-box:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Search bar */
+.search-bar {
+    border: 2px solid #1e90ff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    outline: none;
+}
+
+/* Search button */
+.navbar button {
+    margin-left: 5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    background-color: #1e90ff;
+    color: white;
+    cursor: pointer;
+}
+
+.navbar button:hover {
+    background-color: #0d6efd;
+}
+
+.circle i {
+    color: white;
+    font-size: 30px;
+    line-height: 80px; 
+    display: block;
+    text-align: center;
+}
+
+.circle:hover {
+    background-color: #1e90ff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+/* The main container that splits the page */
+.advice-split-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr; 
+    gap: 25px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    align-items: start;
+}
+
+/* Dashboard Cards */
+.dash-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0, 45, 91, 0.05);
+    border: 1px solid rgba(30, 144, 255, 0.1);
+}
+
+.dash-card h3 {
+    color: #1e90ff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Horizontal Info Cards */
+.info-card-horizontal {
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    transition: 0.3s;
+}
+
+.info-card-horizontal:hover {
+    transform: scale(1.02);
+}
+
+.info-card-img {
+    width: 220px;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+@media (max-width: 1000px) {
+    .advice-split-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+advice-split-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr; 
+    gap: 25px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.bottom-guides-section {
+    max-width: 1200px;
+    margin: 50px auto; 
+    padding: 20px;
+    border-top: 1px solid #eef2f6; }
+
+.guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 25px;
+}
+
+.fill.reuse {
+    background-color: #1e90ff; 
+    width: 85%; 
+    height: 100%;
+    border-radius: 10px;
+}
+
+.fill.recycle {
+    background-color: #2ecc71; 
+    width: 65%; 
+    height: 100%;
+    border-radius: 10px;
+}
+
+
+.bar-bg {
+    background-color: #eee;
+    width: 100%;
+    height: 12px;
+    border-radius: 10px;
+    margin-top: 5px;
+    overflow: hidden; 
+}
+
+</style>
+
+
+
+<body>
+<nav class="navbar">
+ <div class="navdiv"> 
+<div class="logo"><a href="#">EcoGuide</a> </div>
+<ul> 
+<li><a href="#" onclick="showPage(event, 'Home'); return false;">Home</a></li> 
+<li><a href="#" onclick="showPage(event, 'Advice'); return false;">Advice</a></li>
+<li><a href="#" onclick="showPage(event, 'Form'); return false;">Form</a></li> 
+<li><a href="#" onclick="showPage(event, 'About Us'); return false;">About Us</a></li>
+
+<input type="text" id="searchInput" placeholder="Search..." class="search-bar">
+<button onclick="searchPage()">Go</button> 
+
+</ul>
+</nav>
+
+
+<!--Pages-->
+
+<section id="Home" class="page"> 
+
+    <!--Header image banner-->
+<div class="header-banner">
+    <img src="c:\Users\leana.lagasca\Downloads\1000013571.jpg" alt="bottles with light">
+
+     <div class="banner-text"> 
+        <h1>Think before you throw</h1>
+        <p>Could things you throw away today still be around when your 50? - and what's hididng in your pile of trash that could've been something useful?</p>
+     </div>
+</div>
+
+<!-- Blue circles under banner -->
+ <section class="icon-section">
+    <div class="icon-container">
+       <div class="icon-box">
+    <div class="circle" onclick="openPopup('reusePopup')">
+        <i class="fa-solid fa-repeat"></i>
+    </div>
+    <p>Reuse</p>
+</div>
+
+<div class="icon-box">
+    <div class="circle" onclick="openPopup('reducePopup')">
+        <i class="fa-solid fa-arrow-down-wide-short"></i>
+    </div>
+    <p>Reduce</p>
+</div>
+
+<div class="icon-box">
+    <div class="circle" onclick="openPopup('recyclePopup')">
+        <i class="fa-solid fa-recycle"></i>
+    </div>
+    <p>Recycle</p>
+</div>
+ </div>
+
+ <!-- POPUPS -->
+
+<div id="reusePopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup('reusePopup')">&times;</span>
+        <h2>Reuse Ideas ♻️</h2>
+        <ul>
+            <li>Turn jars into storage</li>
+            <li>Reuse paper for notes</li>
+            <li>Use old clothes as rags</li>
+        </ul>
+    </div>
+</div>
+
+<div id="reducePopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup('reducePopup')">&times;</span>
+        <h2>Reduce Waste 🌱</h2>
+        <ul>
+            <li>Avoid single-use plastics</li>
+            <li>Bring reusable bags</li>
+            <li>Buy only what you need</li>
+        </ul>
+    </div>
+</div>
+
+<div id="recyclePopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup('recyclePopup')">&times;</span>
+        <h2>Recycle Right 🔄</h2>
+        <ul>
+            <li>Separate materials properly</li>
+            <li>Clean items before recycling</li>
+            <li>Use correct bins</li>
+        </ul>
+    </div>
+</div>
+
+ </section>
+</section>
+
+<section id="Advice" class="page">
+    <h1 style="text-align: center; margin-bottom: 30px; color: #002d5b;">Sustainability Dashboard</h1>
+
+    <div class="advice-split-layout">
+        
+        <aside class="dashboard-side">
+            <div class="dash-card">
+                <h3><i class="fa-solid fa-lightbulb"></i> Daily Fact</h3>
+                <p id="factMsg">Click below to learn something new!</p>
+                <button onclick="showFact()" style="width: 100%; margin-top:10px;">Reveal</button>
+            </div>
+
+            <div class="dash-card">
+                <h3><i class="fa-solid fa-trophy"></i> Your Eco Wins</h3>
+                <div class="tracker-buttons">
+                    <button onclick="trackWin('reuse')">♻️</button>
+                    <button onclick="trackWin('recycle')">🔄</button>
+                    <button onclick="trackWin('reduce')">🌱</button>
+                </div>
+                <p id="trackerMsg" style="margin-top:15px; font-size: 0.9rem; color: #555;"></p>
+            </div>
+
+            <div class="dash-card">
+                <h3><i class="fa-solid fa-chart-line"></i> Impact Status</h3>
+                <div class="bar">
+                    <span style="font-size: 12px;">Community Reuse</span>
+                    <div class="bar-bg"><div class="fill reuse"></div></div>
+                </div>
+                <div class="bar">
+                    <span style="font-size: 12px;">Proper Recycling</span>
+                    <div class="bar-bg"><div class="fill recycle"></div></div>
+                </div>
+            </div>
+        </aside> <main class="content-feed">
+            <div class="dash-card" style="background: linear-gradient(135deg, #1e90ff, #00d2ff); color: white;">
+                <h2>The SCC Bottle Challenge</h2>
+                <p>Stop buying, start refilling. Save $25 a week and keep our Thorndon community plastic-free.</p>
+            </div>
+
+            <div class="info-card-horizontal">
+                <img src="https://cdn.shopify.com/s/files/1/0297/6313/files/IMG_8279.jpg" class="info-card-img" style="width: 180px; height: 180px; object-fit: cover;">
+                <div style="padding: 20px;">
+                    <h3 style="color: #002d5b;">The Art of the "Upcycle"</h3>
+                    <p>Don't throw away pretty glass jars! They make perfect aesthetic pencil holders for your desk or vases for flowers.</p>
+                </div>
+            </div>
+
+            <div class="info-card-horizontal">
+                <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807" class="info-card-img" style="width: 180px; height: 180px; object-fit: cover;">
+                <div style="padding: 20px;">
+                    <h3 style="color: #002d5b;">Recycle Like a Pro</h3>
+                    <p>Quick tip: Rinse your plastic containers. If there's food left inside, the whole bin might end up in the landfill!</p>
+                </div>
+            </div>
+
+            <div class="dash-card" style="border: 2px dashed #1e90ff; background: #fafcff;">
+                <h3 style="color: #002d5b;"><i class="fa-solid fa-camera"></i> Spotted: Stewards of Creation</h3>
+                <p style="font-style: italic; color: #555;">"Shoutout to the Year 11s seen using beeswax wraps at lunch today! Keep it up!"</p>
+                <div style="margin-top: 10px; font-size: 12px; color: #1e90ff; font-weight: bold;">#SCCEco</div>
+            </div>
+        </main> </div>
+        
+        
+
+    </div>
+</div>
+    </div>
+</div>
+
+    <div class="bottom-guides-section">
+        <h2 style="text-align: center; color: #002d5b; margin-bottom: 20px; font-size: 2.2rem; font-weight: 800;">The Sustainability Deep-Dive</h2>
+        <p style="text-align: center; color: #555; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+            Mastering reuse and recycling within St. Catherine’s is the first step to becoming a leader in the wider Wellington community. 
+            By changing our habits here, we influence our families, our neighborhoods, and our future. x
+        </p>
+        
+        <div class="guides-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+            
+            <div class="dash-card" onclick="toggleGuide(1)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px; transition: 0.3s;">
+                <h3 style="color: #002d5b;"> 1. Local Kaitiakitanga</h3>
+                <p style="color: #666; font-size: 0.9rem;">Soft plastic disposal in Kilbirnie.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.7rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-1" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> To guard the <i>Maori</i> (life force) of Evans Bay by stopping lightweight "scrunchy" plastics from blowing into the sea.</p>
+                    <p><b>The Issue:</b> These plastics tangle sorting machines in Wellington. <b>Action:</b> Take them to the Countdown Kilbirnie bins.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> Soft plastics make up 20% of household rubbish volume in NZ. Recycling them protects our native penguins!</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(2)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;">2. The Wrap Influence</h3>
+                <p style="color: #666; font-size: 0.9rem;">Normalizing reusable lunch habits.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.7rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-2" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> To use "Social Influence" to make single-use cling film look outdated. Reuse is a high-status leadership choice.</p>
+                    <p><b>The Issue:</b> Cling wrap is non-recyclable and contains toxins. <b>Action:</b> Use beeswax wraps or silicone lids.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> Swapping to wraps saves ~30m of plastic per student yearly. That's 15km for the whole school!</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(3)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 3. Biodiversity Protection</h3>
+                <p style="color: #666; font-size: 0.9rem;">The "Clean Bin" rule for sea life.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.7rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-3" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> Safeguarding biodiversity by ensuring our waste doesn't rot in landfills and leak into Wellington's soil.</p>
+                    <p><b>The Issue:</b> Food residue ruins clean paper recycling. <b>Action:</b> Rinse your yoghurt pots at the SCC sinks before binning.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> 30% of Wellington's recycling is rejected due to food contamination. Clean recycling is a must!</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(4)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 4. Resource Circularity</h3>
+                <p style="color: #666; font-size: 0.9rem;">Maximizing materials in your locker.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.7rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-4" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> Reducing "Extraction Waste." Reusing what we already own protects NZ's native forests and water supplies.</p>
+                    <p><b>The Issue:</b> 40% of stationery is thrown away half-used. <b>Action:</b> Audit your supplies before buying "new" for next term.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> 1 ton of paper uses 17 trees and 26,000L of water. Reusing one notebook saves more than you think.</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(5)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 5. Water Guardianship</h3>
+                <p style="color: #666; font-size: 0.9rem;">Ending the 450-year plastic cycle.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.75rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-5" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> Protecting the wider community from the "Plastic Flood." Each bottle reuse is a stand against ocean pollution.</p>
+                    <p><b>The Issue:</b> Plastic degrades each time it's recycled. <b>Action:</b> Use the SCC refill stations and never buy single-use water.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> 1 million plastic bottles are bought every minute globally. We don't have to be part of that data.</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(6)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 6. Textile Preservation</h3>
+                <p style="color: #666; font-size: 0.9rem;">Fighting fast-fashion in Wellington.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.75rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-6" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> To see clothing as a precious resource, not a disposable trend. Reuse keeps chemical dyes out of our land.</p>
+                    <p><b>The Issue:</b> 85% of textiles end up in landfills. <b>Action:</b> Organize SCC clothing swaps or shop at Kilbirnie thrift stores.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> Making 1 new t-shirt uses 2,700L of water—enough for one person to drink for 2.5 years!</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(7)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 7. The Blueprint for Boxes</h3>
+                <p style="color: #666; font-size: 0.9rem;">Maximizing space in the Blue Bin.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.75rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-7" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> To be efficient Kaitiaki. Flattening cardboard reduces the number of truck trips needed, lowering carbon emissions.</p>
+                    <p><b>The Issue:</b> Unflattened boxes fill bins 4x faster. <b>Action:</b> Always "Squash & Flat" before putting boxes in the paper bin.</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Stat:</b> Recycling 1 ton of cardboard saves 17 trees and 7,000 gallons of water. It's a massive win for nature.</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(8)" style="cursor: pointer; border: 1px solid #eee; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 8. Small Waste Protection</h3>
+                <p style="color: #666; font-size: 0.9rem;">Preventing the 'Lid Litter' issue.</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.75rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-8" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>Purpose:</b> Stopping micro-pollutants. Small items are the #1 thing birds and sea life accidentally eat in our harbor.</p>
+                    <p><b>The Issue:</b> Lids fall through sorting machines. <b>Action:</b> Put lids back *on* the bottle before recycling!</p>
+                    <p style="font-size: 0.85rem; background: #f9f9f9; padding: 10px; margin-top: 10px; border-radius: 8px;"><b>Fact:</b> Small plastic lids are one of the top items found during beach clean-ups at Lyall Bay.</p>
+                </div>
+            </div>
+
+            <div class="dash-card" onclick="toggleGuide(9)" style="cursor: pointer; border: 2px solid #002d5b; background: #fff; padding: 20px; border-radius: 12px;">
+                <h3 style="color: #002d5b;"> 9. Our Collective Mission</h3>
+                <p style="color: #666; font-size: 0.9rem;">The SCC ripple effect. x</p>
+                <div style="color: #1e90ff; font-weight: bold; font-size: 0.75rem; margin-top: 10px;">[ TAP TO EXPAND ]</div>
+                <div id="extra-9" style="display: none; margin-top: 20px; color: #002d5b; line-height: 1.6; border-top: 1px solid #eee; padding-top: 15px;">
+                    <p><b>The Goal:</b> To prove that St. Catherine's girls are the leaders Wellington needs. Transformation starts with one person making a different choice.</p>
+                    <p style="margin-top: 10px;"><b>Influence:</b> When you reuse and recycle at school, you bring that knowledge home. You teach your siblings, your parents, and your friends.</p>
+                    <div style="text-align: center; margin-top: 15px; font-weight: bold; color: #1e90ff;">
+                        ONE BOTTLE • ONE BIN • ONE GIRL. x
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <div style="width: 100%; max-width: 1200px; margin: 50px auto; padding: 60px 20px; text-align: center; background: #fafcff; border-radius: 30px; border: 1px solid #eef2f6;">
+        
+        <h2 style="font-size: 2.2rem; color: #002d5b; line-height: 1.3; max-width: 800px; margin: 0 auto 20px auto; font-weight: 700;">
+            If we can transform our waste habits at <span style="color: #1e90ff;">SCC</span>, we can transform our streets in Wellington and beyond.
+        </h2>
+        
+        <p style="font-size: 1.2rem; color: #555; letter-spacing: 1px; text-transform: uppercase; font-weight: 500;">
+            — One bottle, one bin, one girl at a time. —
+        </p>
+
+        <div style="margin-top: 30px; width: 50px; height: 3px; background: #1e90ff; margin-left: auto; margin-right: auto; border-radius: 2px;"></div>
+    </div>
+
+</section>
+
+
+<section id="Form" class="page" style="padding: 60px 20px;"> 
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="color: #002d5b; font-size: 2.5rem;">Join the SCC Movement</h1>
+        <p style="color: #555; max-width: 600px; margin: 15px auto; font-size: 1.1rem; line-height: 1.6;">
+            Your voice matters! Help us track our Kilbirnie impact and reflect on how we can transform our habits together.
+        </p>
+    </div>
+
+    <div class="form-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto;">
+
+        <div class="dash-card" style="text-align: center; padding: 40px; border-top: 5px solid #1e90ff;">
+            <div style="font-size: 3rem; margin-bottom: 20px;"></div>
+            <h2 style="color: #002d5b; margin-bottom: 15px;">Daily Habits Survey</h2>
+            <p style="color: #666; margin-bottom: 25px; min-height: 60px;">
+                Where do you recycle? How often do you reuse? Help us collect the data to see where SCC stands!
+            </p>
+
+            <a href="https://forms.gle/GL9xLpQpG6yV1SpK6" target="_blank" style="text-decoration: none;">
+                <button style="background: #1e90ff; color: white; border: none; padding: 12px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s;">
+                    Start Survey →
+                </button>
+            </a>
+        </div>
+
+        <div class="dash-card" style="text-align: center; padding: 40px; border-top: 5px solid #00d2ff;">
+            <div style="font-size: 3rem; margin-bottom: 20px;"></div>
+            <h2 style="color: #002d5b; margin-bottom: 15px;">Reflection Journal</h2>
+            <p style="color: #666; margin-bottom: 25px; min-height: 60px;">
+                What was your "lightbulb" moment today? Share what you’ve learned and how you'll be an Eco-Queen.
+            </p>
+
+            <a href="https://forms.gle/7PYksPiygEpPqTi17" target="_blank" style="text-decoration: none;">
+                <button style="background: #002d5b; color: white; border: none; padding: 12px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s;">
+                    Submit Reflection →
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+    <p style="text-align: center; margin-top: 40px; color: #999; font-size: 0.9rem;">
+        All responses are anonymous. Thank you for making SCC better! x
+    </p>
+</section>
+          
+<section id="About Us" class="page" style="padding: 60px 20px;"> 
+    
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="color: #002d5b; font-size: 2.5rem; margin-bottom: 10px;">The Girl Behind the Mission</h1>
+        <div style="width: 60px; height: 4px; background: #1e90ff; margin: 0 auto; border-radius: 2px;"></div>
+    </div>
+
+    <div class="about-split" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; align-items: center;">
+        
+        <div class="about-text-side">
+            <h2 style="color: #1e90ff; margin-bottom: 20px;">Hi! I'm Leana</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 20px;">
+                I am a passionate student from <b>St. Catherine's College</b> here in Kilbirnie. 
+                I created this project because I believe that our school community has the 
+                power to lead the way in sustainability.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #444;">
+                Through this website, I hope to inspire small, "clean-girl" changes that make 
+                a big difference in our environment. Every action counts, no matter how small.
+            </p>
+            
+            <div style="margin-top: 30px; padding: 20px; border-left: 3px solid #1e90ff; background: #f0f8ff; border-radius: 0 15px 15px 0;">
+                <p style="font-style: italic; color: #002d5b; margin: 0;">
+                    "The Earth is the Lord’s, and everything in it." 
+                </p>
+                <p style="font-size: 0.8rem; font-weight: bold; margin-top: 5px; color: #1e90ff;">— PSALM 24:1</p>
+            </div>
+        </div>
+
+        <div class="mission-box" style="background: #002d5b; color: white; padding: 40px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,45,91,0.2); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -20px; right: -20px; font-size: 8rem; opacity: 0.1; color: white;">🌿</div>
+            
+            <h3 style="font-size: 1.8rem; margin-bottom: 20px;">🌱 My Mission</h3>
+            <p style="font-size: 1.1rem; line-height: 1.7; opacity: 0.9;">
+                To encourage my peers at SCC to be more mindful of their waste and take 
+                simple, aesthetic, and effective steps toward a sustainable lifestyle.
+            </p>
+            
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 30px 0;">
+            
+            <p style="font-weight: bold; font-size: 1.1rem; letter-spacing: 0.5px;">
+                Transforming Wellington... 
+                <br><span style="color: #00d2ff;">One girl at a time.</span>
+            </p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 80px; opacity: 0.6;">
+        <p style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; color: #002d5b; font-weight: bold;">
+            One bottle • One bin • One girl
+        </p>
+    </div>
+
+</section>
+
+
+<script>
+    function showPage(event, pageId){
+       if(event) event.preventDefault(); //stops the link from navigating
+
+        //hide all pages 
+        let pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.style.display ='none');
+
+        //show the slected page
+        document.getElementById(pageId).style.display = 'block';
+    }
+
+    // COLLAPSIBLE FUNCTION
+let coll = document.getElementsByClassName("collapsible");
+
+for (let i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+
+        let content = this.nextElementSibling;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    });
+}
+
+function openPopup(id) {
+    document.getElementById(id).style.display = "block";
+}
+
+function closePopup(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+// WEEKLY FACT
+function showFact(){
+    const facts = [
+        "Plastic bottles can take up to 450 years to decompose 😳",
+        "Recycling one aluminum can saves enough energy to power a TV",
+        "Composting food scraps reduces methane emissions 🌱",
+        "Reusing jars and containers saves money and waste 💰"
+    ];
+    const randomFact = facts[Math.floor(Math.random()*facts.length)];
+    document.getElementById("factMsg").innerText = randomFact;
+}
+
+// FUN ECO TRACKER
+let wins = {reuse:0, recycle:0, reduce:0};
+
+function trackWin(type){
+    if(type === 'reuse') wins.reuse++;
+    if(type === 'recycle') wins.recycle++;
+    if(type === 'reduce') wins.reduce++;
+
+    document.getElementById("trackerMsg").innerText = 
+        `Wins so far: ♻️ ${wins.reuse} | 🔄 ${wins.recycle} | 🌱 ${wins.reduce}`;
+}
+
+function showPage(event, pageId){
+    if(event) event.preventDefault(); // stops link navigation
+
+    // Hide all pages
+    let pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.style.display ='none');
+
+    // Show selected page
+    document.getElementById(pageId).style.display = 'block';
+}
+
+// SEARCH FUNCTION
+function searchSite() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+
+    if(input.includes("reuse")){
+        showPage(null, 'Advice');
+        setTimeout(() => document.getElementById("reuse").scrollIntoView({behavior:"smooth"}), 100);
+    }
+    else if(input.includes("recycle")){
+        showPage(null, 'Advice');
+        setTimeout(() => document.getElementById("recycle").scrollIntoView({behavior:"smooth"}), 100);
+    }
+    else if(input.includes("reduce")){
+        showPage(null, 'Advice');
+        setTimeout(() => document.getElementById("reduce").scrollIntoView({behavior:"smooth"}), 100);
+    }
+    else if(input.includes("fact") || input.includes("tracker") || input.includes("graph")){
+        showPage(null, 'Advice');
+        setTimeout(() => {
+            const graph = document.getElementById("graph");
+            graph.scrollIntoView({behavior:"smooth"});
+
+            // optional highlight flash
+            graph.style.transition = "background 0.5s";
+            graph.style.backgroundColor = "#ffff99";
+            setTimeout(() => graph.style.backgroundColor = "", 1000);
+        }, 100);
+    }
+    else if(input.includes("video") || input.includes("collapsible")){
+        showPage(null, 'Advice');
+        setTimeout(() => document.getElementById("video").scrollIntoView({behavior:"smooth"}), 100);
+    }
+    else{
+        alert("Sorry, no results found!");
+    }
+}
+
+/* ENTER KEY SUPPORT */
+document.getElementById("searchInput").addEventListener("keypress", function(event){
+    if(event.key === "Enter"){
+        event.preventDefault();
+        searchSite();
+    }
+});
+
+
+function toggleGuide(id) {
+    var x = document.getElementById("extra-" + id);
+    if (x.style.display === "none") {
+        x.style.display = "block";
+    } else {
+        x.style.display = "none";
+    }
+}
+
+</script>
+</body>
+
+</html> 
